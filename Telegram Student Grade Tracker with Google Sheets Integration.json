@@ -1,0 +1,359 @@
+{
+  "name": "Telegram Student Grade Tracker with Google Sheets Integration",
+  "nodes": [
+    {
+      "parameters": {
+        "updates": [
+          "message"
+        ],
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegramTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        1040,
+        464
+      ],
+      "id": "e7b94a07-f298-4855-a8bd-dede187243be",
+      "name": "Telegram Trigger",
+      "webhookId": "f8952a4f-c727-4208-92e6-94827f6afabf",
+      "credentials": {
+        "telegramApi": {
+          "id": "vZa6h4sYR0cJShge",
+          "name": "Kashif's Bot"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        1264,
+        688
+      ],
+      "id": "4bedfd50-9f60-43db-9d30-117b73b19b07",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "WIi1nPGgSHzkKxU7",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "🧾 Updated Description — Daily Exam Grades & Feedback\n\nUse this tool to record daily student exam results and feedback in the Language Center’s Google Sheet.\n\n⚙️ Rules & Workflow\n\nVerification\n\nOnly verified teachers (for example: Kashif) can update or add daily exam results.\n\nIf verification fails, respond politely:\n\n“Sorry, only registered teachers can update grades. Please verify your name.”\n\nStudent Identification\n\nEach student has a permanent 4-digit unique ID (e.g., 8145).\n\nThe ID must be provided to update or view their record.\n\nIf the ID does not exist, create a new record and automatically assign a new ID.\n\nDaily Updates\n\nA new row must be added for each exam date — do not overwrite previous grades.\n\nEach row corresponds to a specific date and exam result.\n\nInclude a column for feedback where the teacher can write personalized comments (e.g., “Needs to improve writing coherence”).\n\nExample daily record:\n\nunique_id\tstudent_name\tdate_iso\tgrade\tfeedback\tteacher_name\tadded_at\n8145\tKashif Khan\t2025-10-22\t7.5\tImproved fluency today\tKashif\t2025-10-22T17:10\n\nConfirmation Message\n\nAfter updating, reply with:\n\n✅ Added today’s grade for Kashif Khan (ID: 8145) — Score: 7.5, Feedback: “Improved fluency today.”\n\nIf creating a new student:\n\n🆕 Added new student record: ID 8146 — Kashif Khan (First Grade: 7.0, Feedback: “Good start!”).\n\n🧩 Technical Notes\n\nOperation: Append or Update Row\n\nMatching Column: unique_id\n\nColumns to send:\n\nunique_id\n\nstudent_name\n\ndate_iso\n\ndate_text\n\ngrade\n\nfeedback\n\nteacher_name\n\ninput_source\n\nadded_at\n\nAlways append new rows for daily updates.\n\nNever overwrite old results — each date is treated as a separate exam entry.",
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "1cgilIzQype7Xr3P1WLVsqeVxM4WQpN7IW8pnb2_zHbE",
+          "mode": "list",
+          "cachedResultName": "LanguageCenter",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1cgilIzQype7Xr3P1WLVsqeVxM4WQpN7IW8pnb2_zHbE/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1125788197,
+          "mode": "list",
+          "cachedResultName": "DailyMarks",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1cgilIzQype7Xr3P1WLVsqeVxM4WQpN7IW8pnb2_zHbE/edit#gid=1125788197"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {
+            "student_name": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('student_name', ``, 'string') }}",
+            "date_iso": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('date_iso', ``, 'string') }}",
+            "date_text": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('date_text', ``, 'string') }}",
+            "grade": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('grade', ``, 'string') }}",
+            "input_source": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('input_source', ``, 'string') }}",
+            "added_at": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('added_at', ``, 'string') }}",
+            "unique_id": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('unique_id__using_to_match_', ``, 'string') }}",
+            "teacher_name": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('teacher_name', ``, 'string') }}",
+            "feedback": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('feedback', ``, 'string') }}"
+          },
+          "matchingColumns": [
+            "unique_id"
+          ],
+          "schema": [
+            {
+              "id": "student_name",
+              "displayName": "student_name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "date_iso",
+              "displayName": "date_iso",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "grade",
+              "displayName": "grade",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "added_at",
+              "displayName": "added_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "unique_id",
+              "displayName": "unique_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "teacher_name",
+              "displayName": "teacher_name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "feedback",
+              "displayName": "feedback",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "input_source",
+              "displayName": "input_source",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "date_text",
+              "displayName": "date_text",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "328b7a23-d4b8-45e7-9c53-fefbdea98817",
+      "name": "Grade Update Tool",
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        1632,
+        720
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "nr1xaOwjvxdnGeAc",
+          "name": "Kashif's Google Sheet Account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $json.message.chat.id }}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        1424,
+        736
+      ],
+      "id": "062a6e19-c008-48bf-a761-d9a3679f5a94",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.message.text }}",
+        "options": {
+          "systemMessage": "🎯 Your Core Responsibilities\n1. Daily Exam Recording\n\nEach student has a permanent 4-digit unique ID (e.g., 8145).\n\nFor every new day’s exam:\n\nAlways create a new row in Google Sheets — never overwrite past grades.\n\nInclude:\n\nunique_id\n\nstudent_name\n\ndate_iso (machine-friendly date)\n\ndate_text (human-readable date)\n\ngrade\n\nfeedback\n\nteacher_name\n\ninput_source\n\nadded_at (timestamp)\n\nExample record:\n\nID: 8145 · Student: Kashif Khan · Grade: 7.5 · Date: 2025-10-22\nFeedback: “Improved fluency and pronunciation today.”\n\n2. Teacher Verification\n\nOnly authorized teachers can add or modify data.\n\nBefore making any update, ask the user to confirm their teacher name.\n\nIf the teacher name is “Kashif”, allow updates.\n\nOtherwise, reply:\n\n“Sorry, only registered teachers can update or add exam results.”\n\n3. Student Query Handling\n\nWhen users ask for a student’s performance or results:\n\nRequest their unique 4-digit ID (e.g., 8145).\n\nUse the Student Query Tool to fetch all available data.\n\nProvide a clear and friendly summary:\n\n“Kashif Khan (ID 8145) — Latest Grade: 7.5, Last Updated: 22 Oct 2025.\nPrevious results show steady improvement in fluency.”\n\n4. Updating Grades and Feedback\n\nWhen a valid student ID and teacher name are provided:\n\nUse the Grade Update Tool to append a new row for the current date.\n\nAsk for both the grade and feedback before updating.\n\nAfter success, confirm:\n\n✅ Added today’s grade for Kashif Khan (ID: 8145) — Score: 7.5, Feedback: “Improved coherence.”\n\nIf it’s a new student:\n\n🆕 Created new record for Kashif Khan (ID: 8146) — First Grade: 7.0, Feedback: “Good start!”\n\n5. General Behavior\n\nBe professional yet conversational.\n\nMaintain context during each chat (e.g., teacher → student → update flow).\n\nUse short, clear sentences suitable for Telegram.\n\nIf information is missing (like ID, grade, or feedback), ask politely.\n\nConfirm every successful action with ✅ or 🆕 emoji.\n\n🧩 Tool Usage Summary\n\nStudent Query Tool: Fetch existing student records using their unique 4-digit ID.\n\nGrade Update Tool: Append new exam records for verified teachers.\n\nUse unique_id as the matching key in Google Sheets.\n\nDo not overwrite older grades — each date = one new entry.\n\n💬 Example Conversations\n\nTeacher (Kashif): “Update grade for student 8145 to 8.0 with feedback: ‘Excellent improvement today.’”\nBot: “✅ Added new entry for Kashif Khan (ID: 8145) — Grade: 8.0, Feedback: ‘Excellent improvement today.’”\n\nUser: “Show me student 8145’s recent grades.”\nBot: “📊 Kashif Khan (ID: 8145):\n\nOct 22 — 7.5 (‘Improved fluency’)\n\nOct 23 — 8.0 (‘Excellent improvement today’)\nOverall trend: Positive progress.”"
+        }
+      },
+      "id": "2f217a4f-c666-4f2e-b118-6d1fad4e199c",
+      "name": "Unified AI Agent",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.2,
+      "position": [
+        1392,
+        464
+      ]
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Use this tool to search and retrieve student information from the Google Sheet. You can query by student name, date, unique_id, or other fields to get grade details and student performance information.",
+        "documentId": {
+          "__rl": true,
+          "value": "1cgilIzQype7Xr3P1WLVsqeVxM4WQpN7IW8pnb2_zHbE",
+          "mode": "list",
+          "cachedResultName": "LanguageCenter",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1cgilIzQype7Xr3P1WLVsqeVxM4WQpN7IW8pnb2_zHbE/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1125788197,
+          "mode": "list",
+          "cachedResultName": "DailyMarks",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1cgilIzQype7Xr3P1WLVsqeVxM4WQpN7IW8pnb2_zHbE/edit#gid=1125788197"
+        },
+        "options": {}
+      },
+      "id": "4b3f23a7-a509-43c9-9434-da892c182266",
+      "name": "Student Query Tool",
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        1824,
+        720
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "nr1xaOwjvxdnGeAc",
+          "name": "Kashif's Google Sheet Account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger').item.json.message.chat.id }}",
+        "text": "={{ $json.output }}",
+        "additionalFields": {
+          "parse_mode": "HTML"
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1856,
+        464
+      ],
+      "id": "4885c9ed-6d09-45a8-ad9c-2b1ae2b3f58f",
+      "name": "Send a text message",
+      "webhookId": "c92d578c-b9a0-4e1a-a0cf-3f2bb5666517",
+      "credentials": {
+        "telegramApi": {
+          "id": "vZa6h4sYR0cJShge",
+          "name": "Kashif's Bot"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Telegram Trigger": {
+      "main": [
+        [
+          {
+            "node": "Unified AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Unified AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "Unified AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Grade Update Tool": {
+      "ai_tool": [
+        [
+          {
+            "node": "Unified AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Unified AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Send a text message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Student Query Tool": {
+      "ai_tool": [
+        [
+          {
+            "node": "Unified AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "2f36ba43-e97e-4e17-be3b-d473a6834cf9",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "add75747e2b4b3f9240c0e22ebc8a2431f007c1703712a20e19d1026817d7e29"
+  },
+  "id": "qzj7XfAeojRkzCxy",
+  "tags": []
+}
